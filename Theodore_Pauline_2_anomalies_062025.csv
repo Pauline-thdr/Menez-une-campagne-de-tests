@@ -1,0 +1,221 @@
+Type de ticket,Clé de ticket,ID de ticket,Résumé,Personne assignée,ID de la personne assignée,Rapporteur,ID de rapporteur,Priorité,État,Résolution,Création,Mise à jour,Date d'échéance,Description
+Bug,XF724-13,10102,Absence du message de succès lors de l'envoi du formulaire de contact,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,06/juin/25 11:30 AM,06/juin/25 11:30 AM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section “Nous contacter”
+* Remplir correctement toutes les sections du formulaire de contact
+* Cliquer sur le bouton envoyer
+
++Résultat obtenu :+ Le formulaire est envoyé, mais aucun message de succès s’affiche.
+
++Résultat attendu :+ Le formulaire est envoyé et un message de succès s'affiche.
+
++Capture d'écran :+
+
+!image-20250606-092652.png|width=1093,height=363,alt=""image-20250606-092652.png""!
+
+!image-20250606-092617.png|width=1701,height=764,alt=""image-20250606-092617.png""!
+
+Dans l’onglet Network de la console, le code retour 201 Created confirme bien que la requête est traitée par le backend. Le problème vient du côté frontend qui n’affiche pas le message."
+Bug,XF724-12,10101,"Absence de la case ""Autorisation""",,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,06/juin/25 10:50 AM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section “Nous contacter”
+* Regarder la section et chercher la case d’autorisation à cocher
+
++Résultat obtenu :+ Il n’y a pas de case d’autorisation à cocher dans le formulaire de contact.
+
++Résultat attendu :+ Une case autorisation à cocher est présente dans le formulaire de contact, et est fonctionnelle.
+
++Capture d'écran :+
+
+!image-20250606-085024.png|width=1674,height=761,alt=""image-20250606-085024.png""!"
+Bug,XF724-11,10100,Absence d'affichage de message d'erreur lorsque plusieurs champs sont manquants dans le formulaire de contact,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Highest,À faire,,06/juin/25 10:30 AM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section “Nous contacter”
+* Remplir qu’un seul champs parmi les suivants :
+** Nom
+** Prénom
+** Personnel/Entreprise
+** Email
+** Message
+* Cliquer sur envoyer
+* Répéter l’opération pour chaque champs
+
++Résultat obtenu :+ Aucun message d’erreur s’affiche indiquant qu’il manque des informations lorsqu’un seul champs du formulaire de contact est rempli.
+
++Résultat attendu :+ Un message d'erreur s'affiche pour indiquer qu'il manque des informations.
+
++Capture d'écran :+
+
+!image-20250606-082653.png|width=967,height=677,alt=""image-20250606-082653.png""!
+
+!image-20250606-082519.png|width=1531,height=385,alt=""image-20250606-082519.png""!
+
+!image-20250606-082448.png|width=1529,height=406,alt=""image-20250606-082448.png""!
+
+L’appel POST vers l’API retourne une erreur 400 (Bad Request). L’appel est bien déclenché côté client (le bouton “Envoyer” fonctionne). Le backend fonctionne bien en rejetant les requêtes invalide, mais le frontend ne remonte pas les erreurs à l’utilisateur."
+Bug,XF724-10,10099,"Filtre non fonctionnel dans la section ""Nos réalisations""",,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Highest,À faire,,06/juin/25 10:08 AM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section “Nos réalisations”
+* Cliquer dans la liste de choix et sélectionner une catégorie
+
++Résultat obtenu :+ Les vignettes ne sont pas filtrées en fonction de la catégorie choisie.
+
++Résultat attendu :+ Les vignettes affichées sont filtrées en fonction de la catégorie choisie.
+
++Capture d'écran :+
+
+!image-20250606-080452.png|width=1702,height=555,alt=""image-20250606-080452.png""!
+
+Si on regarde la console, dans network, on remarque qu'aucune requête n’est envoyée quand on filtre."
+Bug,XF724-9,10069,Pas d'envoi du formulaire de réservation,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Highest,À faire,,03/juin/25 5:16 PM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Cliquer sur un évènement du slider
+* Remplir le formulaire de réservation correctement
+* Cliquer sur envoyer
+
++Résultat obtenu :+ Le formulaire est pas envoyé et aucun message de succès d’envoi du formulaire est affiché.
+
++Résultat attendu :+ Le formulaire de réservation est envoyé et un message de succès s'affiche.
+
++Capture d'écran :+
+
+!image-20250603-151151.png|width=1117,height=914,alt=""image-20250603-151151.png""!
+
+!image-20250603-151235.png|width=1399,height=617,alt=""image-20250603-151235.png""!
+
+Une erreur “error 400 Bad Request” apparaît, la requête envoyée au serveur est invalide ou malformée. En effet, le champ “Prénom” attend un nombre au lieu d’une chaîne de caractères."
+Bug,XF724-8,10068,"Erreur d'orthographe dans la description de l'évènement ""Sneakercraze market""",,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Lowest,À faire,,03/juin/25 4:58 PM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Cliquer sur l'évènement ""Sneakercraze market""
+* Observer la description
+
++Résultat obtenu :+ La description n’est pas correcte : “Rencontres de spécialistes des Sneakers Européens.”.
+
++Résultat attendu :+ La description est correcte : “Rencontres de spécialistes des Snezkers Européens.”.
+
++Capture d'écran :+
+
+!image-20250603-145722.png|width=580,height=100,alt=""image-20250603-145722.png""!
+
+!image-20250603-145752.png|width=708,height=232,alt=""image-20250603-145752.png""!"
+Bug,XF724-7,10067,Erreur dans la localisation des évènements : la localisation est la même,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,03/juin/25 3:53 PM,06/juin/25 4:16 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Cliquer sur un évènement à venir ou passé
+* Observer la localisation de l'évènement
+* Refaire la même chose pour les autres évènements
+
++Résultat obtenu :+ Tous les évènements sont localisés à San Francisco.
+
++Résultat attendu :+ Les événements sont organisés à différents endroits en France, en Europe, et dans le monde (comme le sous entend l'évènement “Sneakercraze market” : Rencontres de spécialistes des Sneakers Européens).
+
++Capture d'écran :+
+
+!image-20250606-090921.png|width=550,height=532,alt=""image-20250606-090921.png""!
+
+!image-20250606-090954.png|width=544,height=508,alt=""image-20250606-090954.png""!"
+Bug,XF724-6,10066,Aucun message d’erreur s'affiche si la longueur maximale est dépassée dans les champs du formulaire de contact,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,03/juin/25 3:35 PM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section contact
+* Remplir le formulaire de contact avec : 
+** Nom : saisir 100 caractères
+** Prénom : saisir 100 caractères
+** Personnel / Entreprise : au choix
+** Email : saisir 100 caractères
+** Message : saisir 1000 caractères
+* Ouvrir l’inspecteur d'éléments, et se rendre dans l’onglet network
+* Cliquer sur le bouton Envoyer du formulaire de contact
+* Observer dans l’onglet preview ce qu’il se passe
+
++Résultat obtenu :+ Le formulaire n’est pas envoyé et il n’y a pas de message d’erreur qui s’affiche.
+
++Résultat attendu :+ Le formulaire n’est pas envoyé et deux messages d’erreur s’affichent : “Le champ _nom_ dépasse la longueur maximale autorisée (20)” et “Le champ _prénom_ dépasse la longueur maximale autorisée (20)”.
+
++Capture d'écran :+
+
+!image-20250603-132315.png|width=1961,height=730,alt=""image-20250603-132315.png""!
+
+La limitation de 20 caractères maximum est bien présente côté back, mais n’est pas affichée côté front."
+Bug,XF724-5,10036,Liens de navigation inactifs depuis une vignette d'événement,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,27/mai/25 3:16 PM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section “Nos réalisations” 
+* Cliquer sur une vignette
+* Une fois sur la page de la vignette évènements, cliquer sur un des liens de navigation (“Nos services”, “Nos réalisations”, “Notre équipe” ou “contact”)
+
++Résultat obtenu :+ Le clic sur un lien de navigation ne redirige pas vers la section visée.
+
++Résultat attendu :+ Le clic sur un lien de navigation depuis la page d’un évènement doit correctement rediriger vers la section visée. 
+
++Capture d'écran :+
+
+!image-20250527-131538.png|width=480,height=40,alt=""image-20250527-131538.png""!
+
+Le lien de navigation vers une ancre ne fonctionne pas depuis une page interne car l'URL ne revient pas à la racine."
+Bug,XF724-4,10035,"Pagination inactive dans la section ""Nos réalisations""",,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,27/mai/25 2:52 PM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu'à la section “Nos réalisations” 
+* Cliquer sur le lien “2” en bas de la section
+
++Résultat obtenu :+ Les images affichées ne changent pas entre la page 1 et la page 2.
+
++Résultat attendu :+ Le contenu diffère de la page 1, on accède à la page 2.
+
++Capture d'écran :+
+
+!image-20250603-131352.png|width=986,height=336,alt=""image-20250603-131352.png""!
+
+!image-20250603-131435.png|width=979,height=334,alt=""image-20250603-131435.png""!
+
+Si on regarde la console, on peut voir qu’effectivement le contenu des pages 1 et 2 est différents, mais que les images restent identiques. "
+Bug,XF724-3,10034,Problème d’affichage de la navigation en mode mobile : superposition avec le logo,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Medium,À faire,,27/mai/25 2:35 PM,27/mai/25 2:35 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Se mettre en mode mobile
+* Observer le comportement de l’affichage du header en mode mobile
+
++Résultat obtenu :+ Le logo et les liens de navigation se chevauchent.
+
++Résultat attendu :+ Le logo et les éléments de navigation ne doivent pas se chevaucher pour permettre une bonne navigation à l’utilisateur.
+
++Capture d'écran :+
+
+!image-20250527-123413.png|width=361,height=620,alt=""image-20250527-123413.png""!"
+Bug,XF724-2,10033,Latence et écran blanc lors du retour à la première image du slider,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Lowest,À faire,,27/mai/25 2:27 PM,06/juin/25 4:18 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Attendre que les 3 images du slider défilent jusqu'à la dernière
+* Observer le comportement au moment du retour à la 1ère image du slider
+
++Résultat obtenu :+ Après l’affichage de la 3ème image du slider, un temps de latence de 5sec avec un écran blanc est observé avant de revenir à la première image du slider.
+
++Résultat attendu :+ Après l’affichage de la 3ème image du slider, on retourne à la 1ère image du slider.
+
++Capture d'écran :+
+
+!image-20250527-122323.png|width=1895,height=870,alt=""image-20250527-122323.png""!"
+Bug,XF724-1,10009,Erreur lors de l'ouverture de la page « notre dernière prestation »,,,Pauline Theodore,5f5b715b0b2aef0068dc4f4d,Highest,À faire,,23/mai/25 5:57 PM,06/juin/25 4:17 PM,,"+Etape de reproduction :+
+
+* Accéder à la page d’accueil du site
+* Scroller jusqu’au footer
+* Cliquer sur l’image dans « Notre dernière prestation » 
+
++Résultat obtenu :+ Une erreur JavaScript s'affiche et empêche l'affichage du contenu lors de l'ouverture de la page « notre dernière prestation ». Erreur ""Cannot read properties of undefined (reading 'map')"".
+
++Résultat attendu :+ la page s’ouvre sur la dernière prestation.
+
++Capture d'écran :+
+
+!image-20250526-075843.png|width=50%,alt=""image-20250526-075843.png""!
+
+!image-20250526-084921.png|width=1524,height=758,alt=""image-20250526-084921.png""!
+
+L’end point /last renvoi un code HTTP 500 qui correspond à une erreur serveur."
